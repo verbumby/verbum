@@ -528,6 +528,26 @@ func InitDictionaries() error {
 			},
 		},
 	})
+
+	abbrevs, err = loadDSLAbbrevs("hunbel/hunbel_abbr.txt")
+	if err != nil {
+		return fmt.Errorf("load hunbel abbrevs: %w", err)
+	}
+	dictionaries = append(dictionaries, HTML{
+		Common: Common{
+			id:        "hunbel",
+			indexID:   "hunbel",
+			boost:     1,
+			title:     "Венгерска-беларускі слоўнік (Л. Станкевіч)",
+			abbrevs:   abbrevs,
+			slugifier: "none",
+			authors:   true,
+			indexSettings: IndexSettings{
+				DictProvidesIDs:                  true,
+				DictProvidesIDsWithoutDuplicates: true,
+			},
+		},
+	})
 	return nil
 }
 
