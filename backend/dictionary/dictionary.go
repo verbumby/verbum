@@ -538,7 +538,7 @@ func InitDictionaries() error {
 			id:        "hunbel",
 			indexID:   "hunbel",
 			boost:     1,
-			title:     "Венгерска-беларускі слоўнік (Л. Станкевіч)",
+			title:     "Венгерска-беларускі слоўнік (Л. Станкевіч, правапіс да 2008 г.)",
 			abbrevs:   abbrevs,
 			slugifier: "none",
 			authors:   true,
