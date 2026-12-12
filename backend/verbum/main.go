@@ -130,6 +130,15 @@ func bootstrapServer(cmd *cobra.Command, args []string) error {
 		WriteTimeout: 90 * time.Second,
 	}
 
+	if path := config.AccessLogPath(); path != "" {
+		accessLog, closer, err := chttp.AccessLogMiddleware(path)
+		if err != nil {
+			return err
+		}
+		defer closer.Close()
+		publicServer.Handler = accessLog(publicServer.Handler)
+	}
+
 	go func() {
 		log.Printf("listening on %s", config.HTTPSAddr())
 		err := publicServer.ListenAndServeTLS(
