@@ -125,7 +125,7 @@ func bootstrapServer(cmd *cobra.Command, args []string) error {
 
 	publicServer := &http.Server{
 		Addr:         config.HTTPSAddr(),
-		Handler:      r,
+		Handler:      chttp.BlockBotsMiddleware(r),
 		ReadTimeout:  30 * time.Second,
 		WriteTimeout: 90 * time.Second,
 	}
