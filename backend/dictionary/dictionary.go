@@ -467,7 +467,7 @@ func InitDictionaries() error {
 			id:        "belen",
 			indexID:   "belen",
 			boost:     1,
-			title:     "Беларуская Энцыклапедыя (1996—2004, правапіс да 2008 г., часткова)",
+			title:     "Беларуская Энцыклапедыя (1996—2004, правапіс да 2008 г.)",
 			preface:   preface,
 			abbrevs:   abbrevs,
 			slugifier: "none",
