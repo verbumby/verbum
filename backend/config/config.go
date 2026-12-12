@@ -31,6 +31,10 @@ type configType struct {
 			Path string
 		}
 	}
+
+	AccessLog struct {
+		Path string
+	} `yaml:"accessLog"`
 }
 
 var config configType
@@ -99,4 +103,9 @@ func ElasticAddr() string {
 
 func DictsRepoPath() string {
 	return config.Dicts.Repo.Path
+}
+
+// AccessLogPath returns the access log file path; empty means disabled.
+func AccessLogPath() string {
+	return config.AccessLog.Path
 }
