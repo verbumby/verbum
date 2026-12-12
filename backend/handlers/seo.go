@@ -18,6 +18,11 @@ import (
 // RobotsTXT responds to /robots.txt request
 func RobotsTXT(w http.ResponseWriter, rctx *chttp.Context) error {
 	tmpl := `User-agent: *
+Allow: /statics/
+Disallow: /*?
+Disallow: /s/
+Disallow: /support
+Disallow: /api/
 Sitemap: %s/sitemap-index.xml
 `
 	body := fmt.Sprintf(tmpl, config.HTTPSCanonicalAddr())
