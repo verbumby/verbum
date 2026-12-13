@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"crypto/tls"
 	"fmt"
 	"io"
 	"log"
@@ -123,11 +124,14 @@ func bootstrapServer(cmd *cobra.Command, args []string) error {
 		}
 	}()
 
+	tlsFingerprints := &chttp.TLSFingerprints{}
 	publicServer := &http.Server{
 		Addr:         config.HTTPSAddr(),
 		Handler:      chttp.BlockBotsMiddleware(r),
 		ReadTimeout:  30 * time.Second,
 		WriteTimeout: 90 * time.Second,
+		TLSConfig:    &tls.Config{GetConfigForClient: tlsFingerprints.GetConfigForClient},
+		ConnState:    tlsFingerprints.ConnState,
 	}
 
 	if path := config.AccessLogPath(); path != "" {
@@ -138,6 +142,8 @@ func bootstrapServer(cmd *cobra.Command, args []string) error {
 		defer closer.Close()
 		publicServer.Handler = accessLog(publicServer.Handler)
 	}
+
+	publicServer.Handler = tlsFingerprints.Middleware(publicServer.Handler)
 
 	go func() {
 		log.Printf("listening on %s", config.HTTPSAddr())

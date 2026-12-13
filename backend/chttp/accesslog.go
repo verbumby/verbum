@@ -55,6 +55,7 @@ func AccessLogMiddleware(path string) (func(http.Handler) http.Handler, io.Close
 					"ua", r.UserAgent(),
 					"referer", r.Referer(),
 					"lang", r.Header.Get("Accept-Language"),
+					"ja4", JA4(r),
 				)
 			}()
 
