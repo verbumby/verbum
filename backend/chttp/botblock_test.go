@@ -64,3 +64,37 @@ func TestIsHeadlessChromeScraper(t *testing.T) {
 		})
 	}
 }
+
+func TestIsOutOfRangeSearchPage(t *testing.T) {
+	tests := []struct {
+		name string
+		url  string
+		want bool
+	}{
+		{"first page", "/?q=x", false},
+		{"page 1", "/?q=x&page=1", false},
+		{"last allowed page", "/?q=x&page=20", false},
+		{"past the limit", "/?q=x&page=21", true},
+		{"deep page", "/?q=x&page=43770573", true},
+		{"overflowing page", "/?q=x&page=99999999999999999999", true},
+		{"zero", "/?q=x&page=0", true},
+		{"negative", "/?q=x&page=-3", true},
+		{"not a number", "/?q=x&page=abc", false},
+		{"section", "/s/encyclopedias?q=x&page=184", true},
+		{"dictionary search", "/tsblm2022?q=x&page=50", true},
+		{"api search", "/api/search?q=x&in=tsblm&page=21", true},
+		{"api search in range", "/api/search?q=x&in=tsblm&page=2", false},
+		{"listing without q", "/tsblm2022?page=5000", false},
+		{"empty q", "/tsblm2022?q=&page=5000", false},
+		{"api listing without q", "/api/search?q=&in=tsblm&page=5000", false},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			r := httptest.NewRequest(http.MethodGet, tt.url, nil)
+			if got := isOutOfRangeSearchPage(r); got != tt.want {
+				t.Errorf("got %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
