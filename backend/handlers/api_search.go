@@ -249,6 +249,11 @@ func APISearch(w http.ResponseWriter, rctx *chttp.Context) error {
 		}
 	}
 
+	totalPages := int(math.Ceil(float64(respbody.Hits.Total.Value) / pageSize))
+	if q != "" {
+		totalPages = min(totalPages, chttp.MaxSearchPage)
+	}
+
 	type paginationview struct {
 		Current  int
 		Total    int
@@ -270,7 +275,7 @@ func APISearch(w http.ResponseWriter, rctx *chttp.Context) error {
 		TermSuggestions: termSuggestions,
 		Pagination: paginationview{
 			Current:  urlQuery.Get("page").(*htmlui.IntegerQueryParam).Value(),
-			Total:    int(math.Ceil(float64(respbody.Hits.Total.Value) / pageSize)),
+			Total:    totalPages,
 			Relation: respbody.Hits.Total.Relation,
 		},
 	}); err != nil {
